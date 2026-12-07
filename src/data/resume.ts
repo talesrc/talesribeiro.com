@@ -31,10 +31,11 @@ export const resume = {
   ],
   certifications: [
     { name: 'Google Cloud Professional Cloud Architect', active: true, status: { en: 'Active', pt: 'Ativa' } },
+    { name: 'Kubestronaut: CKA, CKAD, CKS, KCNA, KCSA', active: false, status: { en: 'Target: end of 2027', pt: 'Meta: fim de 2027' } },
     { name: 'Certified Kubernetes Administrator (CKA)', active: false, status: { en: 'Renewing in 2027', pt: 'Renovando em 2027' } },
   ],
   skills: [
-    { group: { en: 'Platform', pt: 'Plataforma' }, items: ['Kubernetes', 'ArgoCD', 'Helm', 'Karpenter', 'KEDA', 'Kyverno'] },
+    { group: { en: 'Kubernetes', pt: 'Kubernetes' }, items: ['Cluster operations', 'ArgoCD', 'Helm', 'Karpenter', 'KEDA', 'Kyverno'] },
     { group: { en: 'Cloud & IaC', pt: 'Nuvem & IaC' }, items: ['AWS', 'GCP', 'Terraform'] },
     { group: { en: 'Observability', pt: 'Observabilidade' }, items: ['Prometheus', 'Grafana', 'Loki'] },
     { group: { en: 'Languages', pt: 'Linguagens' }, items: ['Go (learning)', 'Bash', 'Python'] },

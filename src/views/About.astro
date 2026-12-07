@@ -5,32 +5,21 @@ import { t, localePath, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-// TODO: make this your own voice. It's a first draft based on your background.
 ---
 <Base lang={lang} title={t(lang, 'about.title')}>
   <h1>{t(lang, 'about.title')}</h1>
   <div class="prose">
     {lang === 'en' ? (
       <>
-        <p class="lead">I'm Tales, a {site.headline.toLowerCase()} based in Portugal. I build and run the platforms other engineers ship on.</p>
-        <p>I started as a software engineer and moved into infrastructure about a year later. Since then I've spent most of my time on Kubernetes: GitOps with ArgoCD and Helm, autoscaling with Karpenter and KEDA, policy with Kyverno, and observability with Prometheus, Grafana and Loki. The infrastructure around it is Terraform, on AWS and GCP.</p>
-        <p>The work I enjoy most is the kind that makes a platform calmer to operate: finding the real cause of an incident instead of the first plausible one, adding the monitoring that would have caught it, and making the safe path the easy path for developers.</p>
-        <h2>What I'm learning</h2>
-        <p>I'm deliberately going deeper underneath the platform: networking (TCP, TLS, DNS, load balancing), Linux internals, and stateful distributed systems like Postgres, Kafka and etcd. Alongside that I'm writing Go every day, and working towards all five Kubernetes certifications.</p>
-        <p>I learn best by building things and writing them down, so that's what you'll find in <a href={localePath(lang, '/writing')}>Writing</a> and <a href={localePath(lang, '/projects')}>Projects</a>.</p>
-        <h2>Get in touch</h2>
-        <p>The best way to reach me is by <a href={site.links.find((l) => l.label === 'Email')?.href}>email</a> or on <a href={site.links.find((l) => l.label === 'LinkedIn')?.href}>LinkedIn</a>.</p>
+        <p class="lead">I'm Tales, a {site.headline.toLowerCase()} based in Portugal, focused on Kubernetes. I build and run the clusters other engineers ship on.</p>
+        <p>I started as a software engineer and moved into infrastructure, where Kubernetes became the centre of my work: GitOps with ArgoCD, autoscaling with Karpenter and KEDA, and policy with Kyverno, on AWS and GCP. I like making clusters calmer to operate, by finding the real cause of an incident and making the safe path the easy one.</p>
+        <p>Reach me by <a href={site.links.find((l) => l.label === 'Email')?.href}>email</a> or on <a href={site.links.find((l) => l.label === 'LinkedIn')?.href}>LinkedIn</a>.</p>
       </>
     ) : (
       <>
-        <p class="lead">Sou o Tales, {site.headline} em Portugal. Construo e opero as plataformas sobre as quais outros engenheiros entregam software.</p>
-        <p>Comecei como engenheiro de software e migrei para infraestrutura cerca de um ano depois. Desde então, passei a maior parte do tempo com Kubernetes: GitOps com ArgoCD e Helm, autoscaling com Karpenter e KEDA, políticas com Kyverno e observabilidade com Prometheus, Grafana e Loki. A infraestrutura ao redor é Terraform, na AWS e GCP.</p>
-        <p>O trabalho de que mais gosto é o que torna uma plataforma mais tranquila de operar: encontrar a causa real de um incidente em vez da primeira explicação plausível, adicionar o monitoramento que o teria detectado, e fazer do caminho seguro o caminho fácil para quem desenvolve.</p>
-        <h2>O que estou aprendendo</h2>
-        <p>Estou indo mais fundo no que existe por baixo da plataforma: redes (TCP, TLS, DNS, balanceamento de carga), internals do Linux e sistemas distribuídos com estado, como Postgres, Kafka e etcd. Paralelamente, escrevo Go todos os dias e estou a caminho das cinco certificações Kubernetes.</p>
-        <p>Aprendo melhor construindo e escrevendo sobre o que construo, e é isso que você vai encontrar em <a href={localePath(lang, '/writing')}>Artigos</a> e <a href={localePath(lang, '/projects')}>Projetos</a>.</p>
-        <h2>Contato</h2>
-        <p>A melhor forma de falar comigo é por <a href={site.links.find((l) => l.label === 'Email')?.href}>email</a> ou pelo <a href={site.links.find((l) => l.label === 'LinkedIn')?.href}>LinkedIn</a>.</p>
+        <p class="lead">Sou o Tales, {site.headline} em Portugal, focado em Kubernetes. Construo e opero os clusters sobre os quais outros engenheiros entregam software.</p>
+        <p>Comecei como engenheiro de software e migrei para infraestrutura, onde Kubernetes virou o centro do meu trabalho: GitOps com ArgoCD, autoscaling com Karpenter e KEDA, e políticas com Kyverno, na AWS e GCP. Gosto de tornar clusters mais tranquilos de operar, encontrando a causa real de um incidente e fazendo do caminho seguro o caminho fácil.</p>
+        <p>Fale comigo por <a href={site.links.find((l) => l.label === 'Email')?.href}>email</a> ou pelo <a href={site.links.find((l) => l.label === 'LinkedIn')?.href}>LinkedIn</a>.</p>
       </>
     )}
   </div>
