@@ -30,8 +30,8 @@ export const resume = {
     },
   ],
   certifications: [
-    { name: 'Google Cloud Professional Cloud Architect', status: { en: 'Active', pt: 'Ativa' } },
-    { name: 'Certified Kubernetes Administrator (CKA)', status: { en: 'Renewing in 2027', pt: 'Renovando em 2027' } },
+    { name: 'Google Cloud Professional Cloud Architect', active: true, status: { en: 'Active', pt: 'Ativa' } },
+    { name: 'Certified Kubernetes Administrator (CKA)', active: false, status: { en: 'Renewing in 2027', pt: 'Renovando em 2027' } },
   ],
   skills: [
     { group: { en: 'Platform', pt: 'Plataforma' }, items: ['Kubernetes', 'ArgoCD', 'Helm', 'Karpenter', 'KEDA', 'Kyverno'] },

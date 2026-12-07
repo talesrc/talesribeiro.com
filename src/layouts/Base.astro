@@ -24,7 +24,7 @@ const altHref = alternate === undefined ? localePath(altLang, basePath) : altern
 const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : 'en');
 ---
 <!doctype html>
-<html lang={hreflang(lang)}>
+<html lang={hreflang(lang)} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,13 +42,11 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : 'en');
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c0e0d" />
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('theme');
-        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        // Dark by default; light only if the visitor picked it with the toggle.
+        document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
       })();
     </script>
   </head>

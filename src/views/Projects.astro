@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 import { t, type Lang } from '../i18n/ui';
 
@@ -10,35 +11,12 @@ const sorted = [...projects].sort((a, b) => order[a.status] - order[b.status]);
 ---
 <Base lang={lang} title={t(lang, 'projects.title')} description={t(lang, 'projects.description')}>
   <h1>{t(lang, 'projects.title')}</h1>
-  <p class="muted">{t(lang, 'projects.description')}</p>
-  <ul class="projects">
-    {sorted.map((p) => (
-      <li>
-        <div class="head">
-          <h2>{p.name}</h2>
-          <span class={`status status-${p.status}`}>{t(lang, `projects.status.${p.status}`)}</span>
-        </div>
-        <p>{p[lang]}</p>
-        <p class="foot">
-          {p.stack.map((s) => <span class="tag">{s}</span>)}
-          {p.repo && <a href={p.repo}>{t(lang, 'projects.source')} ↗</a>}
-          {p.post && <a href={p.post}>{t(lang, 'projects.writeup')} →</a>}
-        </p>
-      </li>
-    ))}
-  </ul>
+  <p class="lead">{t(lang, 'projects.description')}</p>
+  <div class="grid">
+    {sorted.map((p) => <ProjectCard project={p} lang={lang} full />)}
+  </div>
 </Base>
 
 <style>
-  .projects { list-style: none; padding: 0; margin: 2.5rem 0 0; border-top: 1px solid var(--faint); }
-  li { padding: 1.4rem 0; border-bottom: 1px solid var(--faint); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
-  li p { margin: 0 0 0.6rem; }
-  .foot { display: flex; gap: 0.4rem 0.75rem; flex-wrap: wrap; align-items: center; font-size: 0.88rem; margin: 0; }
-  .status { font-family: var(--font-mono); font-size: 0.72rem; white-space: nowrap; color: var(--muted); }
-  .status::before { content: '●'; margin-right: 0.35rem; }
-  .status-shipped::before { color: #16a34a; }
-  .status-building::before { color: var(--accent); }
-  .status-planned::before { color: var(--faint); }
+  .grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem; }
 </style>

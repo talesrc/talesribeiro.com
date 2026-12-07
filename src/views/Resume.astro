@@ -16,7 +16,7 @@ const { lang } = Astro.props;
     {resume.pdf && <a class="download" href={resume.pdf} download>{t(lang, 'resume.download')}</a>}
   </div>
 
-  <h2 class="section-title">{t(lang, 'resume.experience')}</h2>
+  <h2 class="section-title gap">{t(lang, 'resume.experience')}</h2>
   {resume.experience.map((job) => (
     <section class="job">
       <div class="row">
@@ -27,12 +27,17 @@ const { lang } = Astro.props;
     </section>
   ))}
 
-  <h2 class="section-title">{t(lang, 'resume.certifications')}</h2>
+  <h2 class="section-title gap">{t(lang, 'resume.certifications')}</h2>
   <ul class="plain">
-    {resume.certifications.map((c) => <li><span>{c.name}</span><span class="dates">{c.status[lang]}</span></li>)}
+    {resume.certifications.map((c) => (
+      <li>
+        <span>{c.name}</span>
+        <span class:list={['status', c.active ? 'ok' : 'warn']}><span class:list={['dot', c.active ? 'ok' : 'warn']} aria-hidden="true"></span>{c.status[lang]}</span>
+      </li>
+    ))}
   </ul>
 
-  <h2 class="section-title">{t(lang, 'resume.skills')}</h2>
+  <h2 class="section-title gap">{t(lang, 'resume.skills')}</h2>
   <dl class="skills">
     {resume.skills.map((s) => (
       <>
@@ -42,13 +47,14 @@ const { lang } = Astro.props;
     ))}
   </dl>
 
-  <h2 class="section-title">{t(lang, 'resume.education')}</h2>
+  <h2 class="section-title gap">{t(lang, 'resume.education')}</h2>
   <ul class="plain">
     {resume.education.map((e) => <li><span>{e.degree[lang]}</span><span class="dates">{e.school}</span></li>)}
   </ul>
 </Base>
 
 <style>
+  .gap { margin-top: 3rem; }
   .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
   .top h1 { margin-bottom: 0.25rem; }
   .top p { margin: 0; }
@@ -57,14 +63,17 @@ const { lang } = Astro.props;
     padding: 0.4rem 0.9rem; border-radius: 6px;
   }
   .download:hover { border-color: var(--accent); }
-  .job { margin-bottom: 1.75rem; }
+  .job { margin-bottom: 1.75rem; padding-left: 1.2rem; border-left: 2px solid var(--faint); }
+  .job:first-of-type { border-left-color: var(--accent); }
+  .job li { color: var(--body); }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
   .job ul { padding-left: 1.1rem; margin: 0; }
   .job li { margin: 0.25rem 0; }
   .dates { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
-  .plain { list-style: none; padding: 0; margin: 0; }
-  .plain li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--faint); flex-wrap: wrap; }
+  .plain { list-style: none; padding: 0; margin: 0; border: 1px solid var(--faint); border-radius: 12px; background: var(--surface); }
+  .plain li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--faint); flex-wrap: wrap; }
+  .plain li:last-child { border-bottom: 0; }
   .skills { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; margin: 0; }
   dt { color: var(--muted); font-size: 0.92rem; }
   dd { margin: 0; }

@@ -1,0 +1,26 @@
+---
+import type { Project } from '../data/projects';
+import { t, type Lang } from '../i18n/ui';
+interface Props { project: Project; lang: Lang; full?: boolean }
+const { project: p, lang, full = false } = Astro.props;
+const tone = p.status === 'shipped' ? 'ok' : p.status === 'building' ? 'warn' : '';
+---
+<article class="card project">
+  <p class:list={['status', tone]}><span class:list={['dot', tone]} aria-hidden="true"></span>{t(lang, `projects.status.${p.status}`)}</p>
+  <h3>{p.name}</h3>
+  <p class="desc">{p[lang]}</p>
+  <p class="foot">
+    <span class="stack">{p.stack.join(' · ')}</span>
+    {full && p.repo && <a href={p.repo}>{t(lang, 'projects.source')} ↗</a>}
+    {full && p.post && <a href={p.post}>{t(lang, 'projects.writeup')} →</a>}
+  </p>
+</article>
+
+<style>
+  .project { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .status { margin: 0; }
+  h3 { margin: 0.15rem 0 0; font-size: 1.08rem; }
+  .desc { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted); flex: 1; }
+  .foot { margin: 0.25rem 0 0; display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; align-items: center; font-size: 0.85rem; }
+  .stack { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-right: auto; }
+</style>

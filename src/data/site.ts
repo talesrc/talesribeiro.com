@@ -10,23 +10,18 @@ export const site = {
   location: { en: 'Portugal', pt: 'Portugal' },
   // TODO: fill in your real handles. Remove any you don't want shown.
   links: [
-    { label: 'GitHub', href: 'https://github.com/TODO' },
+    { label: 'GitHub', href: 'https://github.com/talesrc' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/TODO' },
     { label: 'Email', href: 'mailto:hello@talesribeiro.com' },
   ],
 };
 
-// The "Currently" block on the home page. Update it when you move to a new study period.
-export const now = {
-  updated: '2026-12',
-  en: [
-    'Going deep on networking: TCP, TLS handshakes, DNS, L4/L7 load balancing and Kubernetes networking.',
-    'Writing Go every day, building a small TCP server and DNS resolver.',
-    'Working towards Kubestronaut (all five Kubernetes certifications) by the end of 2027.',
-  ],
-  pt: [
-    'Estudando redes a fundo: TCP, handshakes TLS, DNS, balanceamento L4/L7 e redes no Kubernetes.',
-    'Escrevendo Go todos os dias, construindo um servidor TCP e um resolvedor DNS simples.',
-    'Rumo ao Kubestronaut (as cinco certificações Kubernetes) até o fim de 2027.',
-  ],
-};
+// The "Components" block on the home page: what you work with, status-page style.
+// status: 'operational' (used in production) | 'upgrading' (actively learning).
+export const components = [
+  { name: { en: 'Kubernetes platform', pt: 'Plataforma Kubernetes' }, detail: 'ArgoCD, Helm, Karpenter, KEDA, Kyverno', status: 'operational' },
+  { name: { en: 'Infrastructure as code', pt: 'Infraestrutura como código' }, detail: { en: 'Terraform on AWS and GCP', pt: 'Terraform na AWS e GCP' }, status: 'operational' },
+  { name: { en: 'Observability', pt: 'Observabilidade' }, detail: 'Prometheus, Grafana, Loki', status: 'operational' },
+  { name: { en: 'Networking & Linux internals', pt: 'Redes & internals do Linux' }, detail: 'TCP, TLS, DNS, cgroups, eBPF', status: 'upgrading' },
+  { name: { en: 'Go', pt: 'Go' }, detail: { en: 'CLIs, exporters, operators', pt: 'CLIs, exporters, operators' }, status: 'upgrading' },
+] as const;

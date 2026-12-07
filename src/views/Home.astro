@@ -1,18 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { site, now } from '../data/site';
+import ProjectCard from '../components/ProjectCard.astro';
+import Banner from '../components/Banner.astro';
+import { site, components } from '../data/site';
+import { projects } from '../data/projects';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { getPosts } from '../lib/posts';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const posts = (await getPosts(lang)).slice(0, 5);
+const posts = (await getPosts(lang)).slice(0, 3);
+const order = { shipped: 0, building: 1, planned: 2 } as const;
+const featured = [...projects].sort((a, b) => order[a.status] - order[b.status]).slice(0, 3);
+const text = (v: string | { en: string; pt: string }) => (typeof v === 'string' ? v : v[lang]);
 ---
 <Base lang={lang}>
   <section class="hero">
-    <p class="headline">{site.headline} · {site.location[lang]}</p>
-    <h1>{t(lang, 'home.greeting')}</h1>
+    <h1>{t(lang, 'home.greeting')}<br />{t(lang, 'home.title')}</h1>
     <p class="lead">{t(lang, 'home.intro')}</p>
     <p class="muted">{t(lang, 'home.intro2')}</p>
     <p class="links">
@@ -20,35 +25,59 @@ const posts = (await getPosts(lang)).slice(0, 5);
     </p>
   </section>
 
-  <h2 class="section-title">{t(lang, 'home.now')}</h2>
-  <ul class="now">
-    {now[lang].map((item) => <li>{item}</li>)}
-  </ul>
+  <Banner lang={lang} />
 
-  <h2 class="section-title">{t(lang, 'home.recent')}</h2>
-  {posts.length > 0 ? (
-    <>
-      <PostList posts={posts} lang={lang} />
-      <p class="more"><a href={localePath(lang, '/writing')}>{t(lang, 'home.allPosts')} →</a></p>
-    </>
-  ) : (
-    <p class="muted">{t(lang, 'home.noPosts')}</p>
-  )}
+  <section class="block">
+    <h2 class="section-title">{t(lang, 'home.components')}</h2>
+    <ul class="card components">
+      {components.map((c) => (
+        <li>
+          <span><strong>{c.name[lang]}</strong> <span class="detail">· {text(c.detail)}</span></span>
+          <span class:list={['status', c.status === 'operational' ? 'ok' : 'warn']}>
+            <span class:list={['dot', c.status === 'operational' ? 'ok' : 'warn']} aria-hidden="true"></span>{t(lang, `status.${c.status}`)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <h2 class="section-title">{t(lang, 'home.recent')}</h2>
+      {posts.length > 0 && <a href={localePath(lang, '/writing')}>{t(lang, 'home.allPosts')} →</a>}
+    </div>
+    {posts.length > 0 ? <PostList posts={posts} lang={lang} /> : <p class="muted empty">{t(lang, 'home.noPosts')}</p>}
+  </section>
+
+  <section class="block">
+    <div class="head">
+      <h2 class="section-title">{t(lang, 'home.projects')}</h2>
+      <a href={localePath(lang, '/projects')}>{t(lang, 'home.allProjects')} →</a>
+    </div>
+    <div class="grid">
+      {featured.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </section>
 </Base>
 
 <style>
-  .headline {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    margin-bottom: 0.75rem;
+  .hero { padding: 1.5rem 0 1.5rem; }
+  h1 { font-size: 3.3rem; margin-bottom: 1.25rem; }
+  .hero .lead { max-width: 42rem; font-size: 1.1rem; }
+  .hero .muted { max-width: 42rem; }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .block { margin-top: 3.5rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .head a { font-size: 0.88rem; color: var(--accent); text-decoration: none; }
+  .components { list-style: none; margin: 0; padding: 0; }
+  .components li {
+    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap;
+    padding: 1rem 1.3rem; border-bottom: 1px solid var(--faint);
   }
-  h1 { font-size: 2.4rem; }
-  .links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 0.95rem; }
-  .now { padding-left: 1.1rem; margin: 0; }
-  .now li { margin: 0.4rem 0; }
-  .now li::marker { color: var(--accent); }
-  .more { margin-top: 1rem; font-size: 0.92rem; }
-  @media (max-width: 560px) { h1 { font-size: 1.9rem; } }
+  .components li:last-child { border-bottom: 0; }
+  .components strong { font-weight: 600; }
+  .detail { font-size: 0.85rem; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.9rem; }
+  .empty { margin: 0; }
+  @media (max-width: 560px) { h1 { font-size: 2.2rem; } }
 </style>
