@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+import { t, localePath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="container site-footer">
+  <div class="links">
+    {site.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label}</a>)}
+    <a href={localePath(lang, '/rss.xml')}>RSS</a>
+  </div>
+  <p class="muted">© {new Date().getFullYear()} {site.name} · {t(lang, 'footer.built')}</p>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--faint);
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    font-size: 0.85rem;
+  }
+  .links { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  p { margin: 0; }
+</style>

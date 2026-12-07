@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { t, localePath, type Lang } from '../i18n/ui';
+import { getPosts } from '../lib/posts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+<Base lang={lang} title={t(lang, 'writing.title')} description={t(lang, 'writing.description')}>
+  <h1>{t(lang, 'writing.title')}</h1>
+  <p class="muted">{t(lang, 'writing.description')} <a href={localePath(lang, '/rss.xml')}>{t(lang, 'writing.rss')}</a></p>
+  <div class="list">
+    {posts.length > 0 ? <PostList posts={posts} lang={lang} /> : <p class="muted">{t(lang, 'writing.empty')}</p>}
+  </div>
+</Base>
+
+<style>.list { margin-top: 2.5rem; }</style>

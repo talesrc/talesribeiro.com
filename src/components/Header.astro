@@ -1,0 +1,50 @@
+---
+import { t, localePath, stripLang, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props { lang: Lang; altHref: string }
+const { lang, altHref } = Astro.props;
+const current = stripLang(Astro.url.pathname).replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/about', label: t(lang, 'nav.about') },
+  { href: '/writing', label: t(lang, 'nav.writing') },
+  { href: '/projects', label: t(lang, 'nav.projects') },
+  { href: '/resume', label: t(lang, 'nav.resume') },
+];
+---
+<header class="container site-header">
+  <a class="brand" href={localePath(lang, '/')}>{site.name}</a>
+  <nav aria-label="Main">
+    {nav.map((item) => (
+      <a href={localePath(lang, item.href)} aria-current={current.startsWith(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+    <span class="tools">
+      <a class="lang" href={altHref} title={t(lang, 'lang.switch')} hreflang={lang === 'en' ? 'pt-BR' : 'en'}>
+        {t(lang, 'lang.short')}
+      </a>
+      <ThemeToggle label={t(lang, 'theme.toggle')} />
+    </span>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    padding-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .brand { font-weight: 650; text-decoration: none; letter-spacing: -0.01em; }
+  nav { display: flex; align-items: center; gap: 1.1rem; font-size: 0.92rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .tools { display: flex; align-items: center; gap: 0.6rem; padding-left: 0.4rem; border-left: 1px solid var(--faint); }
+  .lang { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+</style>

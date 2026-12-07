@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, localePath } from '../i18n/ui';
+const lang = 'en';
+---
+<Base lang={lang} title={t(lang, '404.title')} alternate={null}>
+  <p class="code">404</p>
+  <h1>{t(lang, '404.title')}</h1>
+  <p class="muted">{t(lang, '404.body')} · {t('pt', '404.body')}</p>
+  <p><a href={localePath(lang, '/')}>{t(lang, '404.home')} →</a></p>
+</Base>
+<style>.code { font-family: var(--font-mono); color: var(--accent); margin: 0; }</style>

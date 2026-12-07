@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { t, formatDate, localePath, otherLang, type Lang } from '../i18n/ui';
+import { findTranslation, postUrl, postLang, type Post } from '../lib/posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const lang: Lang = postLang(post);
+const { Content } = await render(post);
+const translation = await findTranslation(post);
+const altHref = translation ? postUrl(translation) : localePath(otherLang(lang), '/writing');
+const { title, description, date, updated, tags } = post.data;
+---
+<Base lang={lang} title={title} description={description} alternate={altHref} type="article">
+  <article>
+    <header class="post-header">
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        {updated && <span> · {t(lang, 'post.updated')} {formatDate(updated, lang)}</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lead muted">{description}</p>
+      {tags.length > 0 && <p class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</p>}
+      {translation && <p class="translation"><a href={altHref} hreflang={otherLang(lang)}>{t(lang, 'post.translation')} →</a></p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <hr />
+  <p><a href={localePath(lang, '/writing')}>← {t(lang, 'post.back')}</a></p>
+</Base>
+
+<style>
+  .post-header { margin-bottom: 2.5rem; }
+  .meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .translation { font-size: 0.9rem; }
+</style>

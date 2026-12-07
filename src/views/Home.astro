@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { site, now } from '../data/site';
+import { t, localePath, type Lang } from '../i18n/ui';
+import { getPosts } from '../lib/posts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = (await getPosts(lang)).slice(0, 5);
+---
+<Base lang={lang}>
+  <section class="hero">
+    <p class="headline">{site.headline} · {site.location[lang]}</p>
+    <h1>{t(lang, 'home.greeting')}</h1>
+    <p class="lead">{t(lang, 'home.intro')}</p>
+    <p class="muted">{t(lang, 'home.intro2')}</p>
+    <p class="links">
+      {site.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label} <span aria-hidden="true">↗</span></a>)}
+    </p>
+  </section>
+
+  <h2 class="section-title">{t(lang, 'home.now')}</h2>
+  <ul class="now">
+    {now[lang].map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2 class="section-title">{t(lang, 'home.recent')}</h2>
+  {posts.length > 0 ? (
+    <>
+      <PostList posts={posts} lang={lang} />
+      <p class="more"><a href={localePath(lang, '/writing')}>{t(lang, 'home.allPosts')} →</a></p>
+    </>
+  ) : (
+    <p class="muted">{t(lang, 'home.noPosts')}</p>
+  )}
+</Base>
+
+<style>
+  .headline {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+  h1 { font-size: 2.4rem; }
+  .links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 0.95rem; }
+  .now { padding-left: 1.1rem; margin: 0; }
+  .now li { margin: 0.4rem 0; }
+  .now li::marker { color: var(--accent); }
+  .more { margin-top: 1rem; font-size: 0.92rem; }
+  @media (max-width: 560px) { h1 { font-size: 1.9rem; } }
+</style>
