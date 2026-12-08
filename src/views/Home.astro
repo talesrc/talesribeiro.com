@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Banner from '../components/Banner.astro';
+import ClusterArt from '../components/ClusterArt.astro';
+import Icon from '../components/Icon.astro';
 import { site, components } from '../data/site';
 import { projects } from '../data/projects';
 import { t, localePath, type Lang } from '../i18n/ui';
@@ -17,12 +19,15 @@ const text = (v: string | { en: string; pt: string }) => (typeof v === 'string' 
 ---
 <Base lang={lang}>
   <section class="hero">
+    <div class="hero-text">
     <h1>{t(lang, 'home.greeting')}<br />{t(lang, 'home.title')}</h1>
     <p class="lead">{t(lang, 'home.intro')}</p>
     <p class="muted">{t(lang, 'home.intro2')}</p>
     <p class="links">
       {site.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.label} <span aria-hidden="true">↗</span></a>)}
     </p>
+    </div>
+    <div class="hero-art"><ClusterArt /></div>
   </section>
 
   <Banner lang={lang} />
@@ -32,10 +37,8 @@ const text = (v: string | { en: string; pt: string }) => (typeof v === 'string' 
     <ul class="card components">
       {components.map((c) => (
         <li>
-          <span><strong>{c.name[lang]}</strong> <span class="detail">· {text(c.detail)}</span></span>
-          <span class:list={['status', c.status === 'operational' ? 'ok' : 'warn']}>
-            <span class:list={['dot', c.status === 'operational' ? 'ok' : 'warn']} aria-hidden="true"></span>{t(lang, `status.${c.status}`)}
-          </span>
+          <Icon name={c.icon} />
+          <span class="comp"><strong>{c.name[lang]}</strong><span class="detail">{text(c.detail)}</span></span>
         </li>
       ))}
     </ul>
@@ -61,8 +64,10 @@ const text = (v: string | { en: string; pt: string }) => (typeof v === 'string' 
 </Base>
 
 <style>
-  .hero { padding: 1.5rem 0 1.5rem; }
-  h1 { font-size: 3.3rem; margin-bottom: 1.25rem; }
+  .hero { padding: 1rem 0 2.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3rem; }
+  .hero-text { flex: 1 1 26rem; min-width: 0; }
+  .hero-art { flex: 1 1 18rem; display: flex; justify-content: center; }
+  h1 { font-size: 3rem; margin-bottom: 1.25rem; }
   .hero .lead { max-width: 42rem; font-size: 1.1rem; }
   .hero .muted { max-width: 42rem; }
   .links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
@@ -71,11 +76,12 @@ const text = (v: string | { en: string; pt: string }) => (typeof v === 'string' 
   .head a { font-size: 0.88rem; color: var(--accent); text-decoration: none; }
   .components { list-style: none; margin: 0; padding: 0; }
   .components li {
-    display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 1rem;
     padding: 1rem 1.3rem; border-bottom: 1px solid var(--faint);
   }
   .components li:last-child { border-bottom: 0; }
   .components strong { font-weight: 600; }
+  .comp { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
   .detail { font-size: 0.85rem; color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.9rem; }
   .empty { margin: 0; }

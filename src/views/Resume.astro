@@ -18,10 +18,10 @@ const { lang } = Astro.props;
 
   <h2 class="section-title gap">{t(lang, 'resume.experience')}</h2>
   {resume.experience.map((job) => (
-    <section class="job">
+    <section class:list={['job', { current: job.end === null }]}>
       <div class="row">
         <h3>{job.role[lang]} <span class="muted">· {job.company}</span></h3>
-        <span class="dates">{job.start} – {job.end ?? t(lang, 'resume.present')}</span>
+        <span class="dates">{job.start} – {job.end ?? t(lang, 'resume.present')} · {job.location}</span>
       </div>
       <ul>{job[lang].map((line) => <li>{line}</li>)}</ul>
     </section>
@@ -31,7 +31,7 @@ const { lang } = Astro.props;
   <ul class="plain">
     {resume.certifications.map((c) => (
       <li>
-        <span>{c.name}</span>
+        {c.href ? <a href={c.href} rel="noopener">{c.name} <span aria-hidden="true">↗</span></a> : <span>{c.name}</span>}
         <span class:list={['status', c.active ? 'ok' : 'warn']}><span class:list={['dot', c.active ? 'ok' : 'warn']} aria-hidden="true"></span>{c.status[lang]}</span>
       </li>
     ))}
@@ -47,10 +47,6 @@ const { lang } = Astro.props;
     ))}
   </dl>
 
-  <h2 class="section-title gap">{t(lang, 'resume.education')}</h2>
-  <ul class="plain">
-    {resume.education.map((e) => <li><span>{e.degree[lang]}</span><span class="dates">{e.school}</span></li>)}
-  </ul>
 </Base>
 
 <style>
@@ -64,7 +60,7 @@ const { lang } = Astro.props;
   }
   .download:hover { border-color: var(--accent); }
   .job { margin-bottom: 1.75rem; padding-left: 1.2rem; border-left: 2px solid var(--faint); }
-  .job:first-of-type { border-left-color: var(--accent); }
+  .job.current { border-left-color: var(--accent); }
   .job li { color: var(--body); }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }

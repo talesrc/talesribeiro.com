@@ -1,0 +1,24 @@
+---
+// Small original line icons for the components list.
+export type IconName = 'pod' | 'stack' | 'iac' | 'chart' | 'network' | 'code';
+interface Props { name: IconName }
+const { name } = Astro.props;
+---
+<span class="icon" aria-hidden="true">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    {name === 'pod' && <><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z" /><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" /></>}
+    {name === 'stack' && <><path d="M12 3 21 8l-9 5-9-5z" /><path d="m3 12 9 5 9-5" /><path d="m3 16 9 5 9-5" /></>}
+    {name === 'iac' && <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M17.5 14v7M14 17.5h7" /></>}
+    {name === 'chart' && <><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 6-7" /></>}
+    {name === 'network' && <><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="19" r="2.5" /><circle cx="19" cy="19" r="2.5" /><path d="M10.8 7.2 6.2 16.8M13.2 7.2l4.6 9.6M7.5 19h9" /></>}
+    {name === 'code' && <><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></>}
+  </svg>
+</span>
+
+<style>
+  .icon {
+    display: inline-grid; place-items: center; flex: none;
+    width: 2.4rem; height: 2.4rem; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line);
+  }
+</style>

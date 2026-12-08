@@ -1,0 +1,75 @@
+---
+// Original illustration of a small Kubernetes cluster: a control plane, three nodes and their pods.
+// Decorative only. Pods "breathe" gently; one pod is being scheduled. Motion stops with prefers-reduced-motion.
+const nodes = [
+  { x: 24, pods: ['ok', 'ok', 'ok', 'ok'] },
+  { x: 152, pods: ['ok', 'ok', 'pending', 'empty'] },
+  { x: 280, pods: ['ok', 'ok', 'ok', 'empty'] },
+];
+---
+<figure class="cluster" aria-hidden="true">
+  <svg viewBox="0 0 400 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- cluster boundary -->
+    <rect x="4" y="4" width="392" height="322" rx="22" class="boundary" />
+    <text x="22" y="30" class="label">cluster</text>
+
+    <!-- control plane -->
+    <g transform="translate(120 44)">
+      <rect width="160" height="64" rx="14" class="cp" />
+      <g transform="translate(18 18)">
+        <polygon points="14,0 25,5 28,17 20,27 8,27 0,17 3,5" class="wheel" />
+        <circle cx="14" cy="14" r="4" class="wheel-hub" />
+      </g>
+      <text x="56" y="30" class="cp-title">control plane</text>
+      <text x="56" y="46" class="cp-sub">api · scheduler · etcd</text>
+    </g>
+
+    <!-- links from control plane to nodes -->
+    <path d="M200 108 V128 M200 128 H84 V150 M200 128 V150 M200 128 H316 V150" class="link" />
+    <circle r="3.5" class="packet">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M200 108 V128 H316 V150" />
+    </circle>
+
+    <!-- nodes -->
+    {nodes.map((n, i) => (
+      <g transform={`translate(${n.x} 150)`}>
+        <rect width="120" height="150" rx="14" class="node" />
+        <text x="14" y="24" class="node-title">node-{i + 1}</text>
+        {n.pods.map((p, j) => (
+          <g transform={`translate(${14 + (j % 2) * 50} ${40 + Math.floor(j / 2) * 52})`}>
+            <rect width="42" height="42" rx="10" class={`pod pod-${p}`} style={`animation-delay: ${(i * 4 + j) * 0.35}s`} />
+            {p !== 'empty' && <path d="M13 17 L21 13 L29 17 L29 26 L21 30 L13 26 Z M13 17 L21 21 L29 17 M21 21 V30" class="cube" />}
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .cluster { margin: 0; width: 100%; max-width: 25rem; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .boundary { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 6 6; }
+  .label { fill: var(--muted); font: 500 11px var(--font-mono); letter-spacing: 0.08em; }
+  .cp { fill: var(--accent-soft); stroke: var(--accent-line); stroke-width: 1.5; }
+  .wheel { fill: var(--accent); }
+  .wheel-hub { fill: var(--accent-soft); }
+  .cp-title { fill: var(--fg); font: 600 14px var(--font-display); }
+  .cp-sub { fill: var(--muted); font: 400 10.5px var(--font-mono); }
+  .link { stroke: var(--accent-line); stroke-width: 1.5; }
+  .packet { fill: var(--accent); }
+  .node { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
+  .node-title { fill: var(--muted); font: 500 11px var(--font-mono); }
+  .pod { stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+  .pod-ok { fill: var(--accent-soft); stroke: var(--accent); animation: breathe 4.5s ease-in-out infinite; }
+  .pod-pending { fill: transparent; stroke: var(--warn); stroke-dasharray: 4 4; animation: pending 1.6s ease-in-out infinite; }
+  .pod-empty { fill: transparent; stroke: var(--faint); stroke-dasharray: 3 5; }
+  .cube { stroke: var(--accent); stroke-width: 1.4; stroke-linejoin: round; }
+  .pod-pending + .cube { stroke: var(--warn); }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  @keyframes pending { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pod { animation: none !important; }
+    .packet { display: none; }
+  }
+</style>
